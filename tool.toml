@@ -1,0 +1,37 @@
+[tool]
+id = "dev.kami.uuid-generate"
+name = "uuid-generate"
+version = "0.1.0"
+wasm = "target/wasm32-wasip2/release/uuid_generate.wasm"
+
+[mcp]
+description = "Generate UUIDs (v4 random, v7 time-ordered), validate and parse existing UUIDs. Supports batch generation up to 100."
+
+[[mcp.arguments]]
+name = "action"
+type = "string"
+description = "Action: generate | batch | validate | parse"
+required = true
+
+[[mcp.arguments]]
+name = "version"
+type = "string"
+description = "UUID version: v4 (random, default) | v7 (time-ordered)"
+required = false
+
+[[mcp.arguments]]
+name = "count"
+type = "number"
+description = "Number of UUIDs for batch action (1-100, default: 1)"
+required = false
+
+[[mcp.arguments]]
+name = "uuid"
+type = "string"
+description = "UUID string for validate or parse actions"
+required = false
+
+[security]
+fs_access = "none"
+max_memory_mb = 16
+max_execution_ms = 1000
